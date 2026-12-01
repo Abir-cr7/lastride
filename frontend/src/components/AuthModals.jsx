@@ -76,12 +76,6 @@ export const LoginModal = () => {
     }
   };
 
-  const handleFillDemoAdmin = () => {
-    setActiveRole('admin');
-    setEmail('admin@riderrescue.com');
-    setPassword('admin123');
-  };
-
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -133,11 +127,10 @@ export const LoginModal = () => {
             <button
               type="button"
               onClick={() => setActiveRole('user')}
-              className={`py-2.5 px-3 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
-                activeRole === 'user'
-                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
-              }`}
+              className={`py-2.5 px-3 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${activeRole === 'user'
+                ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
+                : 'text-slate-400 hover:text-white hover:bg-white/5'
+                }`}
             >
               <User className="w-4 h-4" />
               <span>Rider Login</span>
@@ -146,11 +139,10 @@ export const LoginModal = () => {
             <button
               type="button"
               onClick={() => setActiveRole('admin')}
-              className={`py-2.5 px-3 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
-                activeRole === 'admin'
-                  ? 'bg-gradient-to-r from-cyan-500 to-cyan-600 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
-              }`}
+              className={`py-2.5 px-3 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${activeRole === 'admin'
+                ? 'bg-gradient-to-r from-cyan-500 to-cyan-600 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                : 'text-slate-400 hover:text-white hover:bg-white/5'
+                }`}
             >
               <ShieldCheck className="w-4 h-4" />
               <span>Admin Login</span>
@@ -204,11 +196,10 @@ export const LoginModal = () => {
             <button
               type="submit"
               disabled={loading}
-              className={`w-full py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 ${
-                activeRole === 'admin'
-                  ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.4)]'
-                  : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.4)]'
-              }`}
+              className={`w-full py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 ${activeRole === 'admin'
+                ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.4)]'
+                : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.4)]'
+                }`}
             >
               {loading ? (
                 <RefreshCw className="w-5 h-5 animate-spin" />
@@ -221,18 +212,7 @@ export const LoginModal = () => {
             </button>
           </form>
 
-          {/* Quick Demo Admin Credential Shortcut */}
-          <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-            <button
-              type="button"
-              onClick={handleFillDemoAdmin}
-              className="text-[11px] font-mono text-cyan-400 hover:underline flex items-center gap-1"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              Fill Seed Admin (admin@riderrescue.com)
-            </button>
-            <span className="text-[10px] text-slate-500 font-mono">admin123</span>
-          </div>
+
 
           {/* Switch to Signup */}
           <p className="mt-4 text-center text-xs text-slate-400">
@@ -425,11 +405,10 @@ export const SignUpModal = () => {
                 <button
                   type="button"
                   onClick={() => setFormData((prev) => ({ ...prev, role: 'user' }))}
-                  className={`py-2 rounded-xl text-xs font-bold uppercase transition-all flex items-center justify-center gap-1.5 border ${
-                    formData.role === 'user'
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/60 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
-                      : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10'
-                  }`}
+                  className={`py-2 rounded-xl text-xs font-bold uppercase transition-all flex items-center justify-center gap-1.5 border ${formData.role === 'user'
+                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/60 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
+                    : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10'
+                    }`}
                 >
                   <User className="w-3.5 h-3.5" />
                   Rider (Standard)
@@ -437,11 +416,10 @@ export const SignUpModal = () => {
                 <button
                   type="button"
                   onClick={() => setFormData((prev) => ({ ...prev, role: 'admin' }))}
-                  className={`py-2 rounded-xl text-xs font-bold uppercase transition-all flex items-center justify-center gap-1.5 border ${
-                    formData.role === 'admin'
-                      ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/60 shadow-[0_0_12px_rgba(6,182,212,0.2)]'
-                      : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10'
-                  }`}
+                  className={`py-2 rounded-xl text-xs font-bold uppercase transition-all flex items-center justify-center gap-1.5 border ${formData.role === 'admin'
+                    ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/60 shadow-[0_0_12px_rgba(6,182,212,0.2)]'
+                    : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10'
+                    }`}
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
                   Administrator
@@ -700,9 +678,8 @@ export const OtpModal = () => {
               <Clock className="w-3.5 h-3.5 text-amber-400 animate-spin-slow" />
               <span className="text-slate-300">Valid For:</span>
               <span
-                className={`font-bold ${
-                  timeLeft <= 60 ? 'text-crimson-400 animate-pulse' : 'text-amber-400'
-                }`}
+                className={`font-bold ${timeLeft <= 60 ? 'text-crimson-400 animate-pulse' : 'text-amber-400'
+                  }`}
               >
                 {formatTime(timeLeft)}
               </span>
@@ -738,11 +715,10 @@ export const OtpModal = () => {
                 value={digit}
                 onChange={(e) => handleDigitChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
-                className={`w-11 h-14 sm:w-12 sm:h-16 text-center text-xl sm:text-2xl font-black font-mono rounded-2xl bg-white/5 border text-white transition-all duration-200 focus:outline-none ${
-                  digit
-                    ? 'border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.3)] bg-amber-500/5'
-                    : 'border-white/15 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400'
-                }`}
+                className={`w-11 h-14 sm:w-12 sm:h-16 text-center text-xl sm:text-2xl font-black font-mono rounded-2xl bg-white/5 border text-white transition-all duration-200 focus:outline-none ${digit
+                  ? 'border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.3)] bg-amber-500/5'
+                  : 'border-white/15 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400'
+                  }`}
               />
             ))}
           </div>
@@ -781,11 +757,10 @@ export const OtpModal = () => {
             <button
               onClick={handleResend}
               disabled={resending || timeLeft > 270}
-              className={`flex items-center gap-1.5 font-semibold transition-colors ${
-                timeLeft > 270
-                  ? 'text-slate-600 cursor-not-allowed'
-                  : 'text-amber-400 hover:text-amber-300'
-              }`}
+              className={`flex items-center gap-1.5 font-semibold transition-colors ${timeLeft > 270
+                ? 'text-slate-600 cursor-not-allowed'
+                : 'text-amber-400 hover:text-amber-300'
+                }`}
             >
               <RefreshCw className={`w-3.5 h-3.5 ${resending ? 'animate-spin' : ''}`} />
               <span>{resending ? 'Sending...' : 'Resend Code'}</span>

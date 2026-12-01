@@ -11,8 +11,7 @@ const seedDatabase = async () => {
 
     if (!existingAdmin) {
       const salt = await bcrypt.genSalt(10);
-      const hashedPassword = await bcrypt.hash('admin123', salt);
-
+      const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD, salt);
       await User.create({
         name: 'Super Admin',
         email: adminEmail,
@@ -22,7 +21,7 @@ const seedDatabase = async () => {
         isVerified: true,
         isRestricted: false,
       });
-      console.log('✅ Default verified admin created (admin@riderrescue.com / admin123)');
+      console.log('✅ Default verified admin created');
     } else {
       console.log('ℹ️ Admin user already exists');
     }
