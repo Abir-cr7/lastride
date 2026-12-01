@@ -1,0 +1,23 @@
+{
+  "name": "rider-rescue",
+  "version": "1.0.0",
+  "description": "Rider Rescue - Roadside Assistance & Fuel Dispatch MERN Monolith",
+  "main": "backend/server.js",
+  "scripts": {
+    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "start": "node backend/server.js",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "rider-rescue",
+    "mern",
+    "express",
+    "react",
+    "monolith"
+  ],
+  "license": "ISC"
+}

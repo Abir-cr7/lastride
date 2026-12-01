@@ -1,6 +1,11 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const ENV_API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const API_BASE_URL = ENV_API_URL
+  ? ENV_API_URL.endsWith('/api')
+    ? ENV_API_URL
+    : `${ENV_API_URL}/api`
+  : '/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -46,6 +51,11 @@ export const publicService = {
   getFuels: () => api.get('/fuels'),
   getServiceCenters: () => api.get('/service-centers'),
   getAlerts: () => api.get('/alerts'),
+};
+
+// AI Services
+export const aiService = {
+  chat: (data) => api.post('/ai/chat', data),
 };
 
 // Rider / Request Services

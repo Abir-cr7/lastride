@@ -17,7 +17,6 @@ export const AuthProvider = ({ children }) => {
   const [isOtpOpen, setIsOtpOpen] = useState(false);
   const [otpEmail, setOtpEmail] = useState('');
   const [otpUserName, setOtpUserName] = useState('');
-  const [initialOtp, setInitialOtp] = useState('');
   const [initialRole, setInitialRole] = useState('user');
 
   useEffect(() => {
@@ -56,10 +55,9 @@ export const AuthProvider = ({ children }) => {
 
   const closeSignupModal = () => setIsSignupOpen(false);
 
-  const openOtpModal = (email, name = '', otp = '') => {
+  const openOtpModal = (email, name = '') => {
     setOtpEmail(email);
     setOtpUserName(name);
-    setInitialOtp(otp || '');
     setIsOtpOpen(true);
     setIsSignupOpen(false);
     setIsLoginOpen(false);
@@ -67,7 +65,6 @@ export const AuthProvider = ({ children }) => {
 
   const closeOtpModal = () => {
     setIsOtpOpen(false);
-    setInitialOtp('');
   };
 
   const login = async (email, password, role) => {
@@ -84,7 +81,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (formData) => {
     const res = await authService.register(formData);
-    openOtpModal(formData.email, formData.name, res.data?.otp || '');
+    openOtpModal(formData.email, formData.name);
     return res.data;
   };
 
@@ -97,15 +94,11 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem('rider_rescue_token', receivedToken);
     localStorage.setItem('rider_rescue_user', JSON.stringify(receivedUser));
     setIsOtpOpen(false);
-    setInitialOtp('');
     return res.data;
   };
 
   const resendOtp = async (email) => {
     const res = await authService.resendOtp({ email });
-    if (res.data?.otp) {
-      setInitialOtp(res.data.otp);
-    }
     return res.data;
   };
 
@@ -127,7 +120,6 @@ export const AuthProvider = ({ children }) => {
     isOtpOpen,
     otpEmail,
     otpUserName,
-    initialOtp,
     initialRole,
     openLoginModal,
     closeLoginModal,

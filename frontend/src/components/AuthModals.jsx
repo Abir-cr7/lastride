@@ -492,7 +492,7 @@ export const SignUpModal = () => {
  * ========================================================
  */
 export const OtpModal = () => {
-  const { isOtpOpen, closeOtpModal, otpEmail, otpUserName, initialOtp, openSignupModal, verifyOtp, resendOtp } = useAuth();
+  const { isOtpOpen, closeOtpModal, otpEmail, otpUserName, openSignupModal, verifyOtp, resendOtp } = useAuth();
 
   const [digits, setDigits] = useState(['', '', '', '', '', '']);
   const [timeLeft, setTimeLeft] = useState(300); // 5 minutes in seconds
@@ -503,21 +503,6 @@ export const OtpModal = () => {
 
   // References to the 6 input elements
   const inputRefs = useRef([]);
-
-  // Auto fill helper
-  const handleAutofill = (code) => {
-    if (!code) return;
-    const splitDigits = code.toString().split('').slice(0, 6);
-    const newDigits = ['', '', '', '', '', ''];
-    splitDigits.forEach((d, i) => {
-      newDigits[i] = d;
-    });
-    setDigits(newDigits);
-    inputRefs.current[5]?.focus();
-    if (splitDigits.length === 6) {
-      handleVerify(code);
-    }
-  };
 
   // Reset digits & timer when modal opens
   useEffect(() => {
@@ -736,32 +721,6 @@ export const OtpModal = () => {
             <div className="mb-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2 text-left">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{successMsg}</span>
-            </div>
-          )}
-
-          {/* Quick OTP Helper Banner (Auto-fill support) */}
-          {initialOtp && (
-            <div className="my-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-left shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono uppercase text-slate-400 block font-semibold">
-                    Generated OTP Code
-                  </span>
-                  <span className="text-base font-black font-mono text-amber-400 tracking-widest">
-                    {initialOtp}
-                  </span>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleAutofill(initialOtp)}
-                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs font-mono uppercase transition-all shadow-[0_0_10px_rgba(245,158,11,0.4)]"
-              >
-                Auto-fill
-              </button>
             </div>
           )}
 

@@ -71,13 +71,14 @@ router.post('/register', async (req, res, next) => {
       existingUser.otpExpires = otpExpires;
       await existingUser.save();
 
-      await sendOtpEmail(existingUser.email, existingUser.name, otp);
+      const emailResult = await sendOtpEmail(existingUser.email, existingUser.name, otp);
 
       return res.status(200).json({
         success: true,
-        message: 'Account updated. A new 6-digit verification OTP has been sent (valid for 5 minutes).',
+        message: emailResult.success
+          ? 'Account updated. A new 6-digit verification code has been sent to your email (valid for 5 minutes).'
+          : 'Account updated. Please check server console or configure EMAIL_PASS in backend/.env to receive real emails.',
         email: existingUser.email,
-        otp,
       });
     }
 
@@ -99,13 +100,14 @@ router.post('/register', async (req, res, next) => {
       otpExpires,
     });
 
-    await sendOtpEmail(newUser.email, newUser.name, otp);
+    const emailResult = await sendOtpEmail(newUser.email, newUser.name, otp);
 
     return res.status(201).json({
       success: true,
-      message: 'Registration initiated. A 6-digit verification OTP has been sent (valid for 5 minutes).',
+      message: emailResult.success
+        ? 'Registration initiated. A 6-digit verification code has been sent to your email (valid for 5 minutes).'
+        : 'Registration initiated. Please check server console or configure EMAIL_PASS in backend/.env to receive real emails.',
       email: newUser.email,
-      otp,
     });
   } catch (error) {
     next(error);
@@ -233,13 +235,14 @@ router.post('/resend-otp', async (req, res, next) => {
     user.otpExpires = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes
     await user.save();
 
-    await sendOtpEmail(user.email, user.name, otp);
+    const emailResult = await sendOtpEmail(user.email, user.name, otp);
 
     return res.status(200).json({
       success: true,
-      message: 'A fresh 6-digit OTP has been sent (valid for 5 minutes).',
+      message: emailResult.success
+        ? 'A fresh 6-digit verification code has been sent to your email (valid for 5 minutes).'
+        : 'Fresh OTP generated. Please check server console or configure EMAIL_PASS in backend/.env to receive real emails.',
       email: user.email,
-      otp,
     });
   } catch (error) {
     next(error);

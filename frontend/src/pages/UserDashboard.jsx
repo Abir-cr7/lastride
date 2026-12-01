@@ -4,7 +4,7 @@ import { publicService, requestService } from '../services/api';
 import LiveWeatherAlertBar from '../components/dashboard/LiveWeatherAlertBar';
 import RiderMap from '../components/dashboard/RiderMap';
 import FuelOrderPanel from '../components/dashboard/FuelOrderPanel';
-import EmergencySosButton from '../../src/components/dashboard/EmergencySosButton';
+import EmergencySosButton from '../components/dashboard/EmergencySosButton';
 import MyRequestsList from '../components/dashboard/MyRequestsList';
 import { ShieldAlert, LogOut, ArrowLeft, User, Navigation, ShieldCheck } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';

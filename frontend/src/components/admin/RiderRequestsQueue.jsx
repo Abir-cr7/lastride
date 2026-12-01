@@ -81,11 +81,10 @@ const RiderRequestsQueue = ({ requests = [], onRefresh, loading = false }) => {
             <button
               key={tab.id}
               onClick={() => setFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                filter === tab.id
-                  ? 'bg-amber-500 text-slate-950 font-bold'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-3 py-1.5 rounded-lg transition-all ${filter === tab.id
+                ? 'bg-amber-500 text-slate-950 font-bold'
+                : 'text-slate-400 hover:text-white'
+                }`}
             >
               {tab.label}
             </button>
@@ -113,20 +112,18 @@ const RiderRequestsQueue = ({ requests = [], onRefresh, loading = false }) => {
             return (
               <div
                 key={req._id}
-                className={`p-4 rounded-2xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-                  isEmergency
-                    ? 'bg-crimson-950/20 border-crimson-500/30 hover:border-crimson-500/50'
-                    : 'bg-white/5 border-white/10 hover:border-white/20'
-                }`}
+                className={`p-4 rounded-2xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${isEmergency
+                  ? 'bg-crimson-950/20 border-crimson-500/30 hover:border-crimson-500/50'
+                  : 'bg-white/5 border-white/10 hover:border-white/20'
+                  }`}
               >
                 {/* Left: Info & User */}
                 <div className="flex items-start gap-3.5">
                   <div
-                    className={`p-2.5 rounded-xl border shrink-0 ${
-                      isEmergency
-                        ? 'bg-crimson-500/20 border-crimson-500/50 text-crimson-400'
-                        : 'bg-amber-500/20 border-amber-500/50 text-amber-400'
-                    }`}
+                    className={`p-2.5 rounded-xl border shrink-0 ${isEmergency
+                      ? 'bg-crimson-500/20 border-crimson-500/50 text-crimson-400'
+                      : 'bg-amber-500/20 border-amber-500/50 text-amber-400'
+                      }`}
                   >
                     {isEmergency ? <ShieldAlert className="w-5 h-5 animate-bounce" /> : <Fuel className="w-5 h-5" />}
                   </div>
@@ -134,23 +131,21 @@ const RiderRequestsQueue = ({ requests = [], onRefresh, loading = false }) => {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border ${
-                          isEmergency
-                            ? 'bg-crimson-500/20 text-crimson-300 border-crimson-500/40'
-                            : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                        }`}
+                        className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border ${isEmergency
+                          ? 'bg-crimson-500/20 text-crimson-300 border-crimson-500/40'
+                          : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                          }`}
                       >
                         {isEmergency ? 'EMERGENCY SOS RESCUE' : `${req.quantity}L ${req.fuelType}`}
                       </span>
 
                       <span
-                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
-                          isPending
-                            ? 'bg-amber-500/20 text-amber-400 animate-pulse'
-                            : isAccepted
+                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${isPending
+                          ? 'bg-amber-500/20 text-amber-400 animate-pulse'
+                          : isAccepted
                             ? 'bg-emerald-500/20 text-emerald-400'
                             : 'bg-cyan-500/20 text-cyan-400'
-                        }`}
+                          }`}
                       >
                         ● {req.status.toUpperCase()}
                       </span>
